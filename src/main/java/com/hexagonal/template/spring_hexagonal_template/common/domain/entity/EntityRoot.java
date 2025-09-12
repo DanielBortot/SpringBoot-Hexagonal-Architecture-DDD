@@ -10,7 +10,7 @@ public class EntityRoot<T extends ValueObjectRoot<T> > {
         this.id = id;
     }
 
-    public T getId() {
+    public T getIdVO() {
         return id;
     }
     

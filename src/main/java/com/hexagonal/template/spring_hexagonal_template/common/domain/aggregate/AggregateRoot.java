@@ -6,16 +6,15 @@ import java.util.List;
 import com.hexagonal.template.spring_hexagonal_template.common.domain.entity.EntityRoot;
 import com.hexagonal.template.spring_hexagonal_template.common.domain.events.DomainEventRoot;
 import com.hexagonal.template.spring_hexagonal_template.common.domain.value_object.ValueObjectRoot;
+import com.hexagonal.template.spring_hexagonal_template.common.utils.BaseException;
 
 public abstract class AggregateRoot<T extends ValueObjectRoot<T>> extends EntityRoot<T> {
 
     protected List<DomainEventRoot> events = new ArrayList<>();
 
-    protected abstract void when(DomainEventRoot event);
-    protected abstract void validateState();
+    protected abstract void validateState() throws BaseException;
 
-    protected void apply(DomainEventRoot event) {
-        when(event);
+    protected void apply(DomainEventRoot event) throws BaseException {
         validateState();
         events.add(event);
     }

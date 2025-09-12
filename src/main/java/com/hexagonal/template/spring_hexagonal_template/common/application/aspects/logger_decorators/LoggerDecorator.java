@@ -32,7 +32,7 @@ public class LoggerDecorator<I, O> extends BaseDecorator<I, O> {
                 "Error execute: Error: " + data.getError().getCause() + " -- ", 
                 input.toString(),
                 time.toString(),
-                data.getError().getCause()
+                (data.getError().getCause() != null) ? data.getError().getCause() : null
             );
         } else {
             logger.successLog(

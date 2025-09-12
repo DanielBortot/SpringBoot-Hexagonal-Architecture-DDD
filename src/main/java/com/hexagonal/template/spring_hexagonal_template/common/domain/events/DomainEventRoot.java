@@ -7,7 +7,7 @@ public abstract class DomainEventRoot {
     private Date occurredOn;
     private String eventName;
 
-    private DomainEventRoot() {
+    protected DomainEventRoot() {
         this.occurredOn = new Date();
         this.eventName = getClass().getSimpleName();
     }
@@ -20,5 +20,4 @@ public abstract class DomainEventRoot {
         return eventName;
     }
 
-    public abstract String serialize();
 }
